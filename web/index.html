@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inspect | Capsule line</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231d4ed8'/%3E%3Cpath d='M9 9h4M9 9v4M23 9h-4M23 9v4M9 23h4M9 23v-4M23 23h-4M23 23v-4' stroke='white' stroke-width='2.4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="tb-left">
+    <div class="mark"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="4"/><path d="M9 9h4M9 9v4M23 9h-4M23 9v4M9 23h4M9 23v-4M23 23h-4M23 23v-4"/></svg></div>
+    <span class="product">Inspect</span>
+    <span class="sep"></span>
+    <span class="station">Capsule line &middot; Station 01</span>
+    <nav class="tabs-top">
+      <a href="#/inspect" data-route="inspect">Inspection</a>
+      <a href="#/log" data-route="log">Results log</a>
+      <a href="#/models" data-route="models">Models</a>
+    </nav>
+  </div>
+  <div class="tb-right">
+    <span class="sys"><i class="led" id="led-api"></i>Service <b id="txt-api">&hellip;</b></span>
+    <span class="sys"><i class="led" id="led-db"></i>Database <b id="txt-db">&hellip;</b></span>
+    <span class="clock" id="clock"></span>
+  </div>
+</header>
+
+<!-- ======================= INSPECTION ======================= -->
+<main class="page" id="page-inspect">
+  <section class="work">
+    <div class="toolbar">
+      <div class="tb-group">
+        <label class="btn btn-secondary" for="file">
+          <svg viewBox="0 0 20 20"><path d="M10 13V3M6 7l4-4 4 4M3 13v3h14v-3"/></svg>Load image
+        </label>
+        <input type="file" id="file" accept="image/*" hidden>
+        <span class="file-info" id="file-info">No image loaded</span>
+      </div>
+      <div class="tb-group">
+        <div class="seg" id="view-seg">
+          <button data-view="overlay" class="on">Overlay</button><button data-view="orig">Original</button><button data-view="split">Split</button>
+        </div>
+        <button class="btn btn-primary" id="run" disabled><span class="spin" hidden></span><span class="run-txt">Inspect</span><kbd>Enter</kbd></button>
+      </div>
+    </div>
+
+    <div class="viewer" id="viewer">
+      <div class="viewer-empty" id="viewer-empty">
+        <svg viewBox="0 0 48 48"><path d="M6 14V8h6M42 14V8h-6M6 34v6h6M42 34v6h-6"/><rect x="14" y="19" width="20" height="10" rx="5"/></svg>
+        <div class="ve-title">Drop a part image here</div>
+        <div class="ve-sub">or use Load image. PNG or JPEG, one capsule, light background.</div>
+      </div>
+      <div class="frames" id="frames" hidden>
+        <figure class="f-orig"><img id="img-orig" alt="Part image"><figcaption>Original</figcaption></figure>
+        <figure class="f-heat"><img id="img-heat" alt="Anomaly overlay"><figcaption id="heat-cap">Anomaly overlay</figcaption></figure>
+      </div>
+      <div class="legend" id="legend" hidden><span>Normal</span><i class="ramp"></i><span>Unusual</span></div>
+      <div class="busy" id="busy" hidden><span class="spin dark"></span>Inspecting</div>
+    </div>
+
+    <div class="compare" id="compare">
+      <div class="compare-head">
+        <button class="disclosure" id="adv-toggle" aria-expanded="false">
+          <svg viewBox="0 0 20 20"><path d="M7 5l5 5-5 5"/></svg>Advanced: compare models
+        </button>
+        <span class="hint">Runs every installed model on the current image. For engineering use; results are not logged.</span>
+      </div>
+      <div class="compare-body" id="adv-body" hidden>
+        <div class="compare-actions">
+          <button class="btn btn-secondary btn-sm" id="run-compare" disabled>Run all models on this image</button>
+          <label class="inline-field">Inspection model
+            <select id="model-select"></select>
+          </label>
+        </div>
+        <table class="grid-table" id="compare-table" hidden>
+          <thead><tr><th>Model</th><th class="r">Score</th><th class="r">Review limit</th><th class="r">Flag limit</th><th>Result</th><th class="r">Time</th></tr></thead>
+          <tbody id="compare-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="recent">
+      <div class="recent-head"><span>Recent parts</span><a href="#/log">Open results log</a></div>
+      <div class="recent-strip" id="recent-strip"></div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <div class="p-sec">
+      <div class="p-label">Result</div>
+      <div class="verdict v-none" id="verdict">
+        <div class="v-word" id="v-word">No result</div>
+        <div class="v-sub" id="v-sub">Load an image and press Inspect.</div>
+      </div>
+      <div class="qwarn" id="qwarn" hidden></div>
+    </div>
+
+    <div class="p-sec" id="score-sec" hidden>
+      <div class="p-row"><span class="p-label">Anomaly score</span><span class="score" id="score"></span></div>
+      <div class="meter" id="meter"><i class="m-pass"></i><i class="m-review"></i><i class="m-flag"></i><b id="needle"></b></div>
+      <div class="meter-scale" id="meter-scale"></div>
+    </div>
+
+    <div class="p-sec" id="meas-sec" hidden>
+      <div class="p-label">Measurements</div>
+      <table class="kv" id="meas"></table>
+    </div>
+
+    <div class="p-sec" id="disp-sec" hidden>
+      <div class="p-label">Operator disposition</div>
+      <div class="disp" id="disp">
+        <button data-outcome="good">Good</button>
+        <button data-outcome="confirmed_defect">Defect</button>
+        <button data-outcome="unsure">Unsure</button>
+      </div>
+      <div class="note" id="disp-note" hidden></div>
+    </div>
+
+    <div class="p-foot" id="p-foot"></div>
+  </aside>
+</main>
+
+<!-- ======================= RESULTS LOG ======================= -->
+<main class="page page-pad" id="page-log" hidden>
+  <div class="page-head">
+    <h1>Results log</h1>
+    <div class="ph-right">
+      <div class="seg" id="filter">
+        <button data-f="all" class="on">All</button><button data-f="Pass">Pass</button><button data-f="Review">Review</button><button data-f="Flag">Flag</button>
+      </div>
+      <button class="btn btn-secondary btn-sm" id="export">Export CSV</button>
+      <button class="btn btn-ghost btn-sm" id="clear-log" hidden>Clear</button>
+    </div>
+  </div>
+  <div class="summary" id="summary"></div>
+  <p class="src" id="log-src"></p>
+  <table class="grid-table log">
+    <thead><tr><th></th><th>Time</th><th>Image</th><th>Model</th><th class="r">Score</th><th>Result</th><th>Disposition</th><th class="r">Cycle</th></tr></thead>
+    <tbody id="log-body"></tbody>
+  </table>
+  <div class="empty-row" id="log-empty" hidden>No parts inspected yet.</div>
+</main>
+
+<!-- ======================= MODELS ======================= -->
+<main class="page page-pad" id="page-models" hidden>
+  <div class="page-head"><h1>Models</h1></div>
+  <p class="src">Benchmark: MVTec AD capsule test set, 132 images (23 good, 109 defective). Every model was fitted on the same 175 good images and its limits were set on 44 other good images before testing. Times measured on this machine's CPU.</p>
+  <table class="grid-table models">
+    <thead><tr><th>Model</th><th>Method</th><th class="r">AUROC</th><th class="r">Defects caught</th><th class="r">Good parts held</th><th class="r">Pixel AP</th><th class="r">Median time</th><th>Version</th><th></th></tr></thead>
+    <tbody id="models-body"></tbody>
+  </table>
+  <p class="src small">AUROC: how well the score separates good from defective parts (1.0 is perfect). Defects caught and good parts held are counted at the model's Review limit. The default model is used on the Inspection page; the others are available under Advanced.</p>
+</main>
+
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
