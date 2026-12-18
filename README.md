@@ -18,6 +18,30 @@ Two detectors share one interface:
 
 ---
 
+## Screenshots
+
+**Inspection page.** One capsule photo gets an anomaly heatmap, a score against the Review and Flag limits, and a Pass, Review or Flag recommendation.
+
+![Inspection page](docs/images/ui_inspection.jpg)
+
+**Compare models.** The same image run through all seven detectors, with score, limits, result and time per model.
+
+![Compare models](docs/images/ui_compare_models.jpg)
+
+**Benchmark table.** AUROC, defects caught, good parts held back, pixel AP and median CPU time for each model on the MVTec AD capsule test set.
+
+![Models benchmark](docs/images/ui_models_benchmark.jpg)
+
+**Example detections from the PaDiM-style model** (left: photo with the annotated defect outlined in green; right: heatmap). The first is a correct detection of a poke defect; the other two show a false alarm and a missed defect, discussed in section 4.4.
+
+![Correct detection](docs/images/padim_correct_detection.jpg)
+![False alarm](docs/images/padim_false_alarm.jpg)
+![Missed defect](docs/images/padim_missed_defect.jpg)
+
+*The images above are screenshots and figures made from MVTec AD capsule photos (© MVTec Software GmbH, CC BY-NC-SA 4.0). They are shared here for non-commercial, educational purposes with attribution. The rest of the dataset is not included.*
+
+---
+
 ## 1. How it works, from upload to review
 
 ```
@@ -99,7 +123,7 @@ python -m inspection quality-check  --data-root $DATA
 ```
 
 Results are written to `reports\mvtec_ad\` (tables, CSV and JSON, small enough to commit) and `outputs\mvtec_ad\` (preview grids, heatmaps and
-example figures, which are not committed because they are derived from dataset images).
+example figures, derived from dataset images; only a small selection is committed under `docs/images/`).
 
 **No dataset? Workflow check with synthetic data:**
 
@@ -365,9 +389,10 @@ tests/                        pytest: core maths, synthetic workflow, API, MySQL
 docs/data_worksheet.md        data inspection worksheet with real-image notes
 docs/portfolio_handout.md     demo outline, LinkedIn draft, CV bullet, interview Q&A
 reports/                      committed metrics (no images)
-artifacts/, outputs/          generated models and figures (not committed)
+docs/images/                  selected screenshots and example figures used in this README
+artifacts/, outputs/          generated models and full figure sets (not committed)
 ```
 
 ## Licence and attribution
-Code: MIT licence (see `LICENSE`). Data: MVTec AD, © MVTec Software GmbH, CC BY-NC-SA 4.0 (non-commercial use only; the dataset is not included in this repository).
+Code: MIT licence (see `LICENSE`). Data: MVTec AD, © MVTec Software GmbH, CC BY-NC-SA 4.0 (non-commercial use only). The dataset itself is not included; the screenshots in `docs/images/` are derived from it and carry the same CC BY-NC-SA 4.0 terms.
 Paul Bergmann, Michael Fauser, David Sattlegger, Carsten Steger, "MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection", CVPR 2019.
