@@ -1,0 +1,55 @@
+{
+  "method": "patch",
+  "display_name": "PatchCore-inspired detector (MobileNetV3-Small)",
+  "settings": {
+    "method": "patch",
+    "category": "capsule",
+    "seed": 42,
+    "preprocess": {
+      "align_to_foreground": true,
+      "crop_width": 960,
+      "crop_height": 440,
+      "output_size": 256,
+      "foreground_dilate_px": 7
+    },
+    "patch": {
+      "feature_block": 3,
+      "bank_size": 5000,
+      "top_fraction": 0.01,
+      "min_foreground_overlap": 0.1,
+      "batch_size": 16
+    }
+  },
+  "cutoffs": {
+    "review": 0.6621537719454084,
+    "flag": 0.70401129926954,
+    "review_percentile": 90,
+    "flag_percentile": 98,
+    "n_validation": 44,
+    "collapsed": false,
+    "note": "Review = 90th percentile, Flag = 98th percentile of 44 good validation scores."
+  },
+  "display_range": [
+    0.0,
+    0.9051780104637146
+  ],
+  "fit_info": {
+    "n_fit_images": 175,
+    "fit_ids_hash": "dd945519",
+    "weights": "MobileNet_V3_Small_Weights.IMAGENET1K_V1",
+    "feature_block": 3,
+    "feature_map_shape_hwc": [
+      32,
+      32,
+      24
+    ],
+    "input_size": 256,
+    "candidate_patches": 116286,
+    "bank_size": 5000,
+    "seed": 42,
+    "fit_seconds": 2.18,
+    "data_source": "mvtec_ad",
+    "calibrated_on": "44 validation images (mvtec_ad)"
+  },
+  "version": "patch-8a3d6172"
+}

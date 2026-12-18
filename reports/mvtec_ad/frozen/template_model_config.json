@@ -1,0 +1,45 @@
+{
+  "method": "template",
+  "display_name": "OpenCV template baseline",
+  "settings": {
+    "method": "template",
+    "category": "capsule",
+    "seed": 42,
+    "preprocess": {
+      "align_to_foreground": true,
+      "crop_width": 960,
+      "crop_height": 440,
+      "output_size": 256,
+      "foreground_dilate_px": 7
+    },
+    "template": {
+      "blur_ksize": 3,
+      "top_fraction": 0.01
+    }
+  },
+  "cutoffs": {
+    "review": 52.53620148604916,
+    "flag": 70.78995700245702,
+    "review_percentile": 90,
+    "flag_percentile": 98,
+    "n_validation": 44,
+    "collapsed": false,
+    "note": "Review = 90th percentile, Flag = 98th percentile of 44 good validation scores."
+  },
+  "display_range": [
+    0.0,
+    95.1875
+  ],
+  "fit_info": {
+    "n_fit_images": 175,
+    "fit_ids_hash": "dd945519",
+    "reference_shape": [
+      256,
+      256
+    ],
+    "fit_seconds": 2.09,
+    "data_source": "mvtec_ad",
+    "calibrated_on": "44 validation images (mvtec_ad)"
+  },
+  "version": "template-a569cac6"
+}
