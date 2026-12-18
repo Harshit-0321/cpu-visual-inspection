@@ -1,0 +1,12 @@
+Backbone: MobileNetV3-Small (MobileNet_V3_Small_Weights.IMAGENET1K_V1), blocks features[0..3]
+
+after features[0] (Conv2dNormActivation): (1, 16, 128, 128)
+after features[1] (InvertedResidual): (1, 16, 64, 64)
+after features[2] (InvertedResidual): (1, 24, 32, 32)
+after features[3] (InvertedResidual): (1, 24, 32, 32)
+
+Feature map for a 256x256 input: 24 channels x 32 x 32 grid -> 1024 patch vectors of length 24.
+Stride: each grid step moves 8 input pixels, so cell (i, j) is centred near pixel (8*j + 3.5, 8*i + 3.5).
+Empirical receptive field of cell (16, 16) (input pixels with gradient > 0.1% of max): x 113..143, y 113..143 -> about 31 x 31 px.
+Theory (3x3 convs/depthwise convs with strides 2,2,2,1): 31 x 31 px. Block features[1] has a squeeze-and-excitation layer, which uses a global average, so every cell is also weakly influenced by the whole image.
+On the original photo a 256 px input made from a 960 x 440 px crop means one cell step = 30 px horizontally and 14 px vertically.
