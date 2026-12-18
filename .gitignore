@@ -1,0 +1,22 @@
+# Dataset images never go into version control (MVTec AD is CC BY-NC-SA 4.0; download it yourself)
+data/
+mvtec_anomaly_detection/
+*.tar.xz
+
+# Generated artefacts: fitted models, previews, heatmaps (contain or derive from dataset images)
+artifacts/*
+!artifacts/.gitkeep
+!artifacts/mvtec_ad/
+artifacts/mvtec_ad/*
+!artifacts/mvtec_ad/splits.csv
+outputs/
+
+# Environment and secrets
+.venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Synthetic workflow-check reports are regenerated locally, never published as results
+reports/synthetic/
