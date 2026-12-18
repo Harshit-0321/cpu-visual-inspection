@@ -1,0 +1,82 @@
+{
+  "reference": {
+    "n_images": 175,
+    "sharpness": {
+      "min": 6.582511869099216,
+      "median": 7.429063441939701,
+      "max": 10.467614130059344
+    },
+    "brightness": {
+      "min": 196.0,
+      "median": 209.0,
+      "max": 230.0
+    }
+  },
+  "settings": {
+    "sharpness_ratio_min": 0.6,
+    "brightness_margin": 0.1
+  },
+  "results": {
+    "validation (good)": {
+      "retake_good": [
+        0,
+        44
+      ],
+      "retake_defect": [
+        0,
+        0
+      ],
+      "reasons": {}
+    },
+    "test / clean": {
+      "retake_good": [
+        0,
+        23
+      ],
+      "retake_defect": [
+        0,
+        109
+      ],
+      "reasons": {}
+    },
+    "test / blur_sigma_2": {
+      "retake_good": [
+        23,
+        23
+      ],
+      "retake_defect": [
+        109,
+        109
+      ],
+      "reasons": {
+        "Photo looks blurry": 132
+      }
+    },
+    "test / darker_0_8": {
+      "retake_good": [
+        23,
+        23
+      ],
+      "retake_defect": [
+        109,
+        109
+      ],
+      "reasons": {
+        "Photo is darker than the calibration photos": 132
+      }
+    },
+    "test / brighter_1_2": {
+      "retake_good": [
+        3,
+        23
+      ],
+      "retake_defect": [
+        5,
+        109
+      ],
+      "reasons": {
+        "Photo is brighter than the calibration photos": 8
+      }
+    }
+  }
+}

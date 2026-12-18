@@ -1,0 +1,2117 @@
+{
+  "data_source": "mvtec_ad",
+  "label": "MVTec AD capsule (real data)",
+  "methods": {
+    "template": {
+      "version": "template-a569cac6",
+      "frozen_settings": {
+        "method": "template",
+        "category": "capsule",
+        "seed": 42,
+        "preprocess": {
+          "align_to_foreground": true,
+          "crop_width": 960,
+          "crop_height": 440,
+          "output_size": 256,
+          "foreground_dilate_px": 7
+        },
+        "template": {
+          "blur_ksize": 3,
+          "top_fraction": 0.01
+        }
+      },
+      "cutoffs": {
+        "review": 52.53620148604916,
+        "flag": 70.78995700245702,
+        "review_percentile": 90,
+        "flag_percentile": 98,
+        "n_validation": 44,
+        "collapsed": false,
+        "note": "Review = 90th percentile, Flag = 98th percentile of 44 good validation scores."
+      },
+      "display_range": [
+        0.0,
+        95.1875
+      ],
+      "conditions": {
+        "clean": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            43,
+            109
+          ],
+          "defect_recall_flag": [
+            27,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            5,
+            23
+          ],
+          "good_flagged": [
+            0,
+            23
+          ],
+          "image_auroc": 0.6302353410450737,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 14,
+              "review": 3,
+              "flag": 6
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 18,
+              "review": 1,
+              "flag": 3
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 16,
+              "review": 4,
+              "flag": 1
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 17,
+              "review": 4,
+              "flag": 2
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 1,
+              "review": 4,
+              "flag": 15
+            }
+          },
+          "pixel_ap_all_test_images": 0.21791221483322654,
+          "pixel_ap_defective_only": 0.2379718895937425,
+          "timing_ms": {
+            "decode_ms": {
+              "median": 20.98230001865886,
+              "p95": 23.28259499627165
+            },
+            "preprocess_ms": {
+              "median": 8.398100006161258,
+              "p95": 10.116070028743705
+            },
+            "model_ms": {
+              "median": 0.5790499853901565,
+              "p95": 0.8894150319974866
+            },
+            "total_ms": {
+              "median": 9.02890000725165,
+              "p95": 10.815320021356456
+            }
+          },
+          "examples": {
+            "correct_detection": {
+              "image_id": "test/faulty_imprint/003",
+              "defect_type": "faulty_imprint",
+              "score": 71.91829268292683,
+              "recommendation": "Flag",
+              "why_chosen": "median-scoring detected defect",
+              "figure": "outputs/mvtec_ad/examples/template_correct_detection.png"
+            },
+            "false_alarm": {
+              "image_id": "test/good/014",
+              "defect_type": "good",
+              "score": 60.849382716049384,
+              "recommendation": "Review",
+              "why_chosen": "highest-scoring good image sent to Review/Flag",
+              "figure": "outputs/mvtec_ad/examples/template_false_alarm.png"
+            },
+            "missed_defect": {
+              "image_id": "test/poke/009",
+              "defect_type": "poke",
+              "score": 25.71703125,
+              "recommendation": "Pass",
+              "why_chosen": "lowest-scoring missed defect",
+              "figure": "outputs/mvtec_ad/examples/template_missed_defect.png"
+            }
+          }
+        },
+        "blur_sigma_2": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            37,
+            109
+          ],
+          "defect_recall_flag": [
+            21,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            1,
+            23
+          ],
+          "good_flagged": [
+            0,
+            23
+          ],
+          "image_auroc": 0.6852812126047069,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 15,
+              "review": 4,
+              "flag": 4
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 19,
+              "review": 2,
+              "flag": 1
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 17,
+              "review": 2,
+              "flag": 2
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 20,
+              "review": 2,
+              "flag": 1
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 1,
+              "review": 6,
+              "flag": 13
+            }
+          },
+          "pixel_ap_all_test_images": 0.2220889802349239,
+          "pixel_ap_defective_only": 0.24074980620641237
+        },
+        "darker_0_8": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            56,
+            109
+          ],
+          "defect_recall_flag": [
+            28,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            10,
+            23
+          ],
+          "good_flagged": [
+            1,
+            23
+          ],
+          "image_auroc": 0.5931392102114081,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 8,
+              "review": 11,
+              "flag": 4
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 12,
+              "review": 7,
+              "flag": 3
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 14,
+              "review": 4,
+              "flag": 3
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 16,
+              "review": 4,
+              "flag": 3
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 3,
+              "review": 2,
+              "flag": 15
+            }
+          },
+          "pixel_ap_all_test_images": 0.14131769997046775,
+          "pixel_ap_defective_only": 0.15315164614218507
+        },
+        "brighter_1_2": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            97,
+            109
+          ],
+          "defect_recall_flag": [
+            33,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            20,
+            23
+          ],
+          "good_flagged": [
+            3,
+            23
+          ],
+          "image_auroc": 0.6613482249700838,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 2,
+              "review": 14,
+              "flag": 7
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 4,
+              "review": 17,
+              "flag": 1
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 3,
+              "review": 14,
+              "flag": 4
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 3,
+              "review": 17,
+              "flag": 3
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 0,
+              "review": 2,
+              "flag": 18
+            }
+          },
+          "pixel_ap_all_test_images": 0.1539395022179359,
+          "pixel_ap_defective_only": 0.16551966216364428
+        }
+      }
+    },
+    "patch": {
+      "version": "patch-7425d340",
+      "frozen_settings": {
+        "method": "patch",
+        "category": "capsule",
+        "seed": 42,
+        "preprocess": {
+          "align_to_foreground": true,
+          "crop_width": 960,
+          "crop_height": 440,
+          "output_size": 256,
+          "foreground_dilate_px": 7
+        },
+        "patch": {
+          "feature_block": 3,
+          "bank_size": 5000,
+          "top_fraction": 0.01,
+          "min_foreground_overlap": 0.1,
+          "batch_size": 16
+        }
+      },
+      "cutoffs": {
+        "review": 0.6621535956859589,
+        "flag": 0.7040112514155251,
+        "review_percentile": 90,
+        "flag_percentile": 98,
+        "n_validation": 44,
+        "collapsed": false,
+        "note": "Review = 90th percentile, Flag = 98th percentile of 44 good validation scores."
+      },
+      "display_range": [
+        0.0,
+        0.9051775336265564
+      ],
+      "conditions": {
+        "clean": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            72,
+            109
+          ],
+          "defect_recall_flag": [
+            22,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            6,
+            23
+          ],
+          "good_flagged": [
+            1,
+            23
+          ],
+          "image_auroc": 0.7622656561627443,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 5,
+              "review": 12,
+              "flag": 6
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 7,
+              "review": 11,
+              "flag": 4
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 8,
+              "review": 10,
+              "flag": 3
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 6,
+              "review": 12,
+              "flag": 5
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 11,
+              "review": 5,
+              "flag": 4
+            }
+          },
+          "pixel_ap_all_test_images": 0.22839840172071615,
+          "pixel_ap_defective_only": 0.252671567955437,
+          "timing_ms": {
+            "decode_ms": {
+              "median": 49.24585000844672,
+              "p95": 52.55556998308748
+            },
+            "preprocess_ms": {
+              "median": 20.455599995329976,
+              "p95": 22.09963502536993
+            },
+            "model_ms": {
+              "median": 24.499099992681295,
+              "p95": 27.523989998735487
+            },
+            "total_ms": {
+              "median": 44.97230000561103,
+              "p95": 50.35109000455122
+            }
+          },
+          "examples": {
+            "correct_detection": {
+              "image_id": "test/crack/017",
+              "defect_type": "crack",
+              "score": 0.6895603963306972,
+              "recommendation": "Review",
+              "why_chosen": "median-scoring detected defect",
+              "figure": "outputs/mvtec_ad/examples/patch_correct_detection.png"
+            },
+            "false_alarm": {
+              "image_id": "test/good/020",
+              "defect_type": "good",
+              "score": 0.7049577491624015,
+              "recommendation": "Flag",
+              "why_chosen": "highest-scoring good image sent to Review/Flag",
+              "figure": "outputs/mvtec_ad/examples/patch_false_alarm.png"
+            },
+            "missed_defect": {
+              "image_id": "test/faulty_imprint/004",
+              "defect_type": "faulty_imprint",
+              "score": 0.5229880426611219,
+              "recommendation": "Pass",
+              "why_chosen": "lowest-scoring missed defect",
+              "figure": "outputs/mvtec_ad/examples/patch_missed_defect.png"
+            }
+          }
+        },
+        "blur_sigma_2": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            39,
+            109
+          ],
+          "defect_recall_flag": [
+            8,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            4,
+            23
+          ],
+          "good_flagged": [
+            0,
+            23
+          ],
+          "image_auroc": 0.704826485839649,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 11,
+              "review": 7,
+              "flag": 5
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 17,
+              "review": 4,
+              "flag": 1
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 16,
+              "review": 4,
+              "flag": 1
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 13,
+              "review": 10,
+              "flag": 0
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 13,
+              "review": 6,
+              "flag": 1
+            }
+          },
+          "pixel_ap_all_test_images": 0.18485601272168756,
+          "pixel_ap_defective_only": 0.20778210078260695
+        },
+        "darker_0_8": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            45,
+            109
+          ],
+          "defect_recall_flag": [
+            13,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            6,
+            23
+          ],
+          "good_flagged": [
+            0,
+            23
+          ],
+          "image_auroc": 0.7143996808934983,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 9,
+              "review": 11,
+              "flag": 3
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 11,
+              "review": 7,
+              "flag": 4
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 16,
+              "review": 3,
+              "flag": 2
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 13,
+              "review": 8,
+              "flag": 2
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 15,
+              "review": 3,
+              "flag": 2
+            }
+          },
+          "pixel_ap_all_test_images": 0.20551224220364017,
+          "pixel_ap_defective_only": 0.22945830388988359
+        },
+        "brighter_1_2": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            91,
+            109
+          ],
+          "defect_recall_flag": [
+            46,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            8,
+            23
+          ],
+          "good_flagged": [
+            2,
+            23
+          ],
+          "image_auroc": 0.790985241324292,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 3,
+              "review": 8,
+              "flag": 12
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 4,
+              "review": 9,
+              "flag": 9
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 4,
+              "review": 11,
+              "flag": 6
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 4,
+              "review": 5,
+              "flag": 14
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 3,
+              "review": 12,
+              "flag": 5
+            }
+          },
+          "pixel_ap_all_test_images": 0.23373986927889417,
+          "pixel_ap_defective_only": 0.25737050152091795
+        }
+      }
+    },
+    "pca": {
+      "version": "pca-d1017a9a",
+      "frozen_settings": {
+        "method": "pca",
+        "category": "capsule",
+        "seed": 42,
+        "preprocess": {
+          "align_to_foreground": true,
+          "crop_width": 960,
+          "crop_height": 440,
+          "output_size": 256,
+          "foreground_dilate_px": 7
+        },
+        "pca": {
+          "explained_variance": 0.95,
+          "max_components": 50,
+          "blur_ksize": 3,
+          "top_fraction": 0.01
+        }
+      },
+      "cutoffs": {
+        "review": 22.15582300144556,
+        "flag": 36.207412466705236,
+        "review_percentile": 90,
+        "flag_percentile": 98,
+        "n_validation": 44,
+        "collapsed": false,
+        "note": "Review = 90th percentile, Flag = 98th percentile of 44 good validation scores."
+      },
+      "display_range": [
+        0.0,
+        61.65207290649414
+      ],
+      "conditions": {
+        "clean": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            52,
+            109
+          ],
+          "defect_recall_flag": [
+            29,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            5,
+            23
+          ],
+          "good_flagged": [
+            0,
+            23
+          ],
+          "image_auroc": 0.7646589549262066,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 9,
+              "review": 8,
+              "flag": 6
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 16,
+              "review": 5,
+              "flag": 1
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 14,
+              "review": 4,
+              "flag": 3
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 18,
+              "review": 5,
+              "flag": 0
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 0,
+              "review": 1,
+              "flag": 19
+            }
+          },
+          "pixel_ap_all_test_images": 0.31145799429201027,
+          "pixel_ap_defective_only": 0.32462815661243516,
+          "timing_ms": {
+            "decode_ms": {
+              "median": 27.737049997085705,
+              "p95": 32.70550495944917
+            },
+            "preprocess_ms": {
+              "median": 11.538299993844703,
+              "p95": 13.799210006254725
+            },
+            "model_ms": {
+              "median": 2.2837499855086207,
+              "p95": 3.021565001108683
+            },
+            "total_ms": {
+              "median": 13.802949979435652,
+              "p95": 16.675004988792352
+            }
+          },
+          "examples": {
+            "correct_detection": {
+              "image_id": "test/squeeze/005",
+              "defect_type": "squeeze",
+              "score": 38.02963072315493,
+              "recommendation": "Flag",
+              "why_chosen": "median-scoring detected defect",
+              "figure": "outputs/mvtec_ad/examples/pca_correct_detection.png"
+            },
+            "false_alarm": {
+              "image_id": "test/good/002",
+              "defect_type": "good",
+              "score": 31.51564706531249,
+              "recommendation": "Review",
+              "why_chosen": "highest-scoring good image sent to Review/Flag",
+              "figure": "outputs/mvtec_ad/examples/pca_false_alarm.png"
+            },
+            "missed_defect": {
+              "image_id": "test/scratch/011",
+              "defect_type": "scratch",
+              "score": 8.870598301958681,
+              "recommendation": "Pass",
+              "why_chosen": "lowest-scoring missed defect",
+              "figure": "outputs/mvtec_ad/examples/pca_missed_defect.png"
+            }
+          }
+        },
+        "blur_sigma_2": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            47,
+            109
+          ],
+          "defect_recall_flag": [
+            27,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            3,
+            23
+          ],
+          "good_flagged": [
+            0,
+            23
+          ],
+          "image_auroc": 0.7861986437973674,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 11,
+              "review": 6,
+              "flag": 6
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 18,
+              "review": 4,
+              "flag": 0
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 14,
+              "review": 5,
+              "flag": 2
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 19,
+              "review": 4,
+              "flag": 0
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 0,
+              "review": 1,
+              "flag": 19
+            }
+          },
+          "pixel_ap_all_test_images": 0.32094366678345404,
+          "pixel_ap_defective_only": 0.33295003786755767
+        },
+        "darker_0_8": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            44,
+            109
+          ],
+          "defect_recall_flag": [
+            24,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            2,
+            23
+          ],
+          "good_flagged": [
+            0,
+            23
+          ],
+          "image_auroc": 0.7638611886717191,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 11,
+              "review": 6,
+              "flag": 6
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 18,
+              "review": 4,
+              "flag": 0
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 16,
+              "review": 4,
+              "flag": 1
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 20,
+              "review": 3,
+              "flag": 0
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 0,
+              "review": 3,
+              "flag": 17
+            }
+          },
+          "pixel_ap_all_test_images": 0.2943835445669835,
+          "pixel_ap_defective_only": 0.3081161641088921
+        },
+        "brighter_1_2": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            69,
+            109
+          ],
+          "defect_recall_flag": [
+            39,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            7,
+            23
+          ],
+          "good_flagged": [
+            1,
+            23
+          ],
+          "image_auroc": 0.7893897088153172,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 6,
+              "review": 7,
+              "flag": 10
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 11,
+              "review": 7,
+              "flag": 4
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 8,
+              "review": 9,
+              "flag": 4
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 15,
+              "review": 6,
+              "flag": 2
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 0,
+              "review": 1,
+              "flag": 19
+            }
+          },
+          "pixel_ap_all_test_images": 0.2834691232143612,
+          "pixel_ap_defective_only": 0.296365133363332
+        }
+      }
+    },
+    "edge": {
+      "version": "edge-e5e47686",
+      "frozen_settings": {
+        "method": "edge",
+        "category": "capsule",
+        "seed": 42,
+        "preprocess": {
+          "align_to_foreground": true,
+          "crop_width": 960,
+          "crop_height": 440,
+          "output_size": 256,
+          "foreground_dilate_px": 7
+        },
+        "edge": {
+          "std_floor_quantile": 0.1,
+          "blur_ksize": 5,
+          "top_fraction": 0.01
+        }
+      },
+      "cutoffs": {
+        "review": 6.132150280683713,
+        "flag": 10.600455432946271,
+        "review_percentile": 90,
+        "flag_percentile": 98,
+        "n_validation": 44,
+        "collapsed": false,
+        "note": "Review = 90th percentile, Flag = 98th percentile of 44 good validation scores."
+      },
+      "display_range": [
+        0.0,
+        50.947391510009766
+      ],
+      "conditions": {
+        "clean": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            53,
+            109
+          ],
+          "defect_recall_flag": [
+            35,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            4,
+            23
+          ],
+          "good_flagged": [
+            0,
+            23
+          ],
+          "image_auroc": 0.8001595532508975,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 9,
+              "review": 5,
+              "flag": 9
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 19,
+              "review": 1,
+              "flag": 2
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 11,
+              "review": 7,
+              "flag": 3
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 17,
+              "review": 5,
+              "flag": 1
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 0,
+              "review": 0,
+              "flag": 20
+            }
+          },
+          "pixel_ap_all_test_images": 0.19399006034632135,
+          "pixel_ap_defective_only": 0.20695219295217956,
+          "timing_ms": {
+            "decode_ms": {
+              "median": 23.816850007278845,
+              "p95": 26.903669972671196
+            },
+            "preprocess_ms": {
+              "median": 10.174900002311915,
+              "p95": 11.59870996198151
+            },
+            "model_ms": {
+              "median": 0.9666499972809106,
+              "p95": 1.2489399698097257
+            },
+            "total_ms": {
+              "median": 11.186599993379787,
+              "p95": 12.934159979340619
+            }
+          },
+          "examples": {
+            "correct_detection": {
+              "image_id": "test/squeeze/012",
+              "defect_type": "squeeze",
+              "score": 16.025845717930736,
+              "recommendation": "Flag",
+              "why_chosen": "median-scoring detected defect",
+              "figure": "outputs/mvtec_ad/examples/edge_correct_detection.png"
+            },
+            "false_alarm": {
+              "image_id": "test/good/002",
+              "defect_type": "good",
+              "score": 8.733999405715828,
+              "recommendation": "Review",
+              "why_chosen": "highest-scoring good image sent to Review/Flag",
+              "figure": "outputs/mvtec_ad/examples/edge_false_alarm.png"
+            },
+            "missed_defect": {
+              "image_id": "test/faulty_imprint/005",
+              "defect_type": "faulty_imprint",
+              "score": 2.137388070227195,
+              "recommendation": "Pass",
+              "why_chosen": "lowest-scoring missed defect",
+              "figure": "outputs/mvtec_ad/examples/edge_missed_defect.png"
+            }
+          }
+        },
+        "blur_sigma_2": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            48,
+            109
+          ],
+          "defect_recall_flag": [
+            32,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            3,
+            23
+          ],
+          "good_flagged": [
+            0,
+            23
+          ],
+          "image_auroc": 0.790985241324292,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 10,
+              "review": 5,
+              "flag": 8
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 20,
+              "review": 1,
+              "flag": 1
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 13,
+              "review": 6,
+              "flag": 2
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 18,
+              "review": 4,
+              "flag": 1
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 0,
+              "review": 0,
+              "flag": 20
+            }
+          },
+          "pixel_ap_all_test_images": 0.1853460882120918,
+          "pixel_ap_defective_only": 0.19789386126201858
+        },
+        "darker_0_8": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            46,
+            109
+          ],
+          "defect_recall_flag": [
+            30,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            1,
+            23
+          ],
+          "good_flagged": [
+            0,
+            23
+          ],
+          "image_auroc": 0.7985640207419227,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 10,
+              "review": 5,
+              "flag": 8
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 20,
+              "review": 1,
+              "flag": 1
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 14,
+              "review": 5,
+              "flag": 2
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 19,
+              "review": 3,
+              "flag": 1
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 0,
+              "review": 2,
+              "flag": 18
+            }
+          },
+          "pixel_ap_all_test_images": 0.18637384845346602,
+          "pixel_ap_defective_only": 0.19791078774559037
+        },
+        "brighter_1_2": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            80,
+            109
+          ],
+          "defect_recall_flag": [
+            42,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            5,
+            23
+          ],
+          "good_flagged": [
+            1,
+            23
+          ],
+          "image_auroc": 0.8332668528121261,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 5,
+              "review": 6,
+              "flag": 12
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 12,
+              "review": 8,
+              "flag": 2
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 5,
+              "review": 11,
+              "flag": 5
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 7,
+              "review": 13,
+              "flag": 3
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 0,
+              "review": 0,
+              "flag": 20
+            }
+          },
+          "pixel_ap_all_test_images": 0.17990672953258643,
+          "pixel_ap_defective_only": 0.19235066651082
+        }
+      }
+    },
+    "colour": {
+      "version": "colour-2cd04927",
+      "frozen_settings": {
+        "method": "colour",
+        "category": "capsule",
+        "seed": 42,
+        "preprocess": {
+          "align_to_foreground": true,
+          "crop_width": 960,
+          "crop_height": 440,
+          "output_size": 256,
+          "foreground_dilate_px": 7
+        },
+        "colour": {
+          "std_floor_quantile": 0.1,
+          "blur_ksize": 5,
+          "top_fraction": 0.01
+        }
+      },
+      "cutoffs": {
+        "review": 4.4131235710721475,
+        "flag": 6.104797533420614,
+        "review_percentile": 90,
+        "flag_percentile": 98,
+        "n_validation": 44,
+        "collapsed": false,
+        "note": "Review = 90th percentile, Flag = 98th percentile of 44 good validation scores."
+      },
+      "display_range": [
+        0.0,
+        11.144761085510254
+      ],
+      "conditions": {
+        "clean": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            43,
+            109
+          ],
+          "defect_recall_flag": [
+            32,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            2,
+            23
+          ],
+          "good_flagged": [
+            0,
+            23
+          ],
+          "image_auroc": 0.689270043877144,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 12,
+              "review": 4,
+              "flag": 7
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 19,
+              "review": 1,
+              "flag": 2
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 17,
+              "review": 2,
+              "flag": 2
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 18,
+              "review": 4,
+              "flag": 1
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 0,
+              "review": 0,
+              "flag": 20
+            }
+          },
+          "pixel_ap_all_test_images": 0.31392465890385124,
+          "pixel_ap_defective_only": 0.33277915853471735,
+          "timing_ms": {
+            "decode_ms": {
+              "median": 25.609749980503693,
+              "p95": 30.953554977895692
+            },
+            "preprocess_ms": {
+              "median": 10.867000004509464,
+              "p95": 13.01402002281975
+            },
+            "model_ms": {
+              "median": 2.993099973537028,
+              "p95": 3.537350016995333
+            },
+            "total_ms": {
+              "median": 13.95165000576526,
+              "p95": 16.562970000086352
+            }
+          },
+          "examples": {
+            "correct_detection": {
+              "image_id": "test/crack/002",
+              "defect_type": "crack",
+              "score": 8.12212756522616,
+              "recommendation": "Flag",
+              "why_chosen": "median-scoring detected defect",
+              "figure": "outputs/mvtec_ad/examples/colour_correct_detection.png"
+            },
+            "false_alarm": {
+              "image_id": "test/good/002",
+              "defect_type": "good",
+              "score": 5.61885867035597,
+              "recommendation": "Review",
+              "why_chosen": "highest-scoring good image sent to Review/Flag",
+              "figure": "outputs/mvtec_ad/examples/colour_false_alarm.png"
+            },
+            "missed_defect": {
+              "image_id": "test/faulty_imprint/007",
+              "defect_type": "faulty_imprint",
+              "score": 1.4567369802337038,
+              "recommendation": "Pass",
+              "why_chosen": "lowest-scoring missed defect",
+              "figure": "outputs/mvtec_ad/examples/colour_missed_defect.png"
+            }
+          }
+        },
+        "blur_sigma_2": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            43,
+            109
+          ],
+          "defect_recall_flag": [
+            31,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            2,
+            23
+          ],
+          "good_flagged": [
+            0,
+            23
+          ],
+          "image_auroc": 0.7012365376944556,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 12,
+              "review": 4,
+              "flag": 7
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 19,
+              "review": 1,
+              "flag": 2
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 17,
+              "review": 3,
+              "flag": 1
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 18,
+              "review": 4,
+              "flag": 1
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 0,
+              "review": 0,
+              "flag": 20
+            }
+          },
+          "pixel_ap_all_test_images": 0.31744352159353645,
+          "pixel_ap_defective_only": 0.3364185289962729
+        },
+        "darker_0_8": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            104,
+            109
+          ],
+          "defect_recall_flag": [
+            28,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            23,
+            23
+          ],
+          "good_flagged": [
+            2,
+            23
+          ],
+          "image_auroc": 0.6561627443159155,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 1,
+              "review": 16,
+              "flag": 6
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 2,
+              "review": 20,
+              "flag": 0
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 1,
+              "review": 17,
+              "flag": 3
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 1,
+              "review": 22,
+              "flag": 0
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 0,
+              "review": 1,
+              "flag": 19
+            }
+          },
+          "pixel_ap_all_test_images": 0.21926806507476565,
+          "pixel_ap_defective_only": 0.23207082973909643
+        },
+        "brighter_1_2": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            96,
+            109
+          ],
+          "defect_recall_flag": [
+            42,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            16,
+            23
+          ],
+          "good_flagged": [
+            2,
+            23
+          ],
+          "image_auroc": 0.7391304347826086,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 0,
+              "review": 11,
+              "flag": 12
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 7,
+              "review": 13,
+              "flag": 2
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 2,
+              "review": 15,
+              "flag": 4
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 4,
+              "review": 15,
+              "flag": 4
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 0,
+              "review": 0,
+              "flag": 20
+            }
+          },
+          "pixel_ap_all_test_images": 0.25276131736536894,
+          "pixel_ap_defective_only": 0.2633007047876166
+        }
+      }
+    },
+    "padim": {
+      "version": "padim-dfc0e8b1",
+      "frozen_settings": {
+        "method": "padim",
+        "category": "capsule",
+        "seed": 42,
+        "preprocess": {
+          "align_to_foreground": true,
+          "crop_width": 960,
+          "crop_height": 440,
+          "output_size": 256,
+          "foreground_dilate_px": 7
+        },
+        "padim": {
+          "layers": [
+            1,
+            3,
+            6
+          ],
+          "grid_size": 32,
+          "cov_eps": 0.01,
+          "smooth_sigma": 1.0,
+          "top_fraction": 0.01,
+          "min_foreground_overlap": 0.1,
+          "batch_size": 16
+        }
+      },
+      "cutoffs": {
+        "review": 24.025971358163034,
+        "flag": 35.34131361825126,
+        "review_percentile": 90,
+        "flag_percentile": 98,
+        "n_validation": 44,
+        "collapsed": false,
+        "note": "Review = 90th percentile, Flag = 98th percentile of 44 good validation scores."
+      },
+      "display_range": [
+        0.0,
+        49.01393127441406
+      ],
+      "conditions": {
+        "clean": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            63,
+            109
+          ],
+          "defect_recall_flag": [
+            39,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            2,
+            23
+          ],
+          "good_flagged": [
+            0,
+            23
+          ],
+          "image_auroc": 0.9006781013163143,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 6,
+              "review": 6,
+              "flag": 11
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 17,
+              "review": 3,
+              "flag": 2
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 13,
+              "review": 3,
+              "flag": 5
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 10,
+              "review": 10,
+              "flag": 3
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 0,
+              "review": 2,
+              "flag": 18
+            }
+          },
+          "pixel_ap_all_test_images": 0.4694096495391798,
+          "pixel_ap_defective_only": 0.47280088490835337,
+          "timing_ms": {
+            "decode_ms": {
+              "median": 48.67659998126328,
+              "p95": 55.357494979398325
+            },
+            "preprocess_ms": {
+              "median": 20.20965001429431,
+              "p95": 23.10631501604803
+            },
+            "model_ms": {
+              "median": 28.78340001916513,
+              "p95": 37.67992500797845
+            },
+            "total_ms": {
+              "median": 49.968450010055676,
+              "p95": 62.08116500347384
+            }
+          },
+          "examples": {
+            "correct_detection": {
+              "image_id": "test/poke/011",
+              "defect_type": "poke",
+              "score": 40.598838806152344,
+              "recommendation": "Flag",
+              "why_chosen": "median-scoring detected defect",
+              "figure": "outputs/mvtec_ad/examples/padim_correct_detection.png"
+            },
+            "false_alarm": {
+              "image_id": "test/good/002",
+              "defect_type": "good",
+              "score": 31.465553283691406,
+              "recommendation": "Review",
+              "why_chosen": "highest-scoring good image sent to Review/Flag",
+              "figure": "outputs/mvtec_ad/examples/padim_false_alarm.png"
+            },
+            "missed_defect": {
+              "image_id": "test/faulty_imprint/019",
+              "defect_type": "faulty_imprint",
+              "score": 11.265506744384766,
+              "recommendation": "Pass",
+              "why_chosen": "lowest-scoring missed defect",
+              "figure": "outputs/mvtec_ad/examples/padim_missed_defect.png"
+            }
+          }
+        },
+        "blur_sigma_2": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            61,
+            109
+          ],
+          "defect_recall_flag": [
+            39,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            2,
+            23
+          ],
+          "good_flagged": [
+            0,
+            23
+          ],
+          "image_auroc": 0.8990825688073395,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 6,
+              "review": 6,
+              "flag": 11
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 17,
+              "review": 3,
+              "flag": 2
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 13,
+              "review": 3,
+              "flag": 5
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 12,
+              "review": 8,
+              "flag": 3
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 0,
+              "review": 2,
+              "flag": 18
+            }
+          },
+          "pixel_ap_all_test_images": 0.46175617640793537,
+          "pixel_ap_defective_only": 0.4648825152135475
+        },
+        "darker_0_8": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            61,
+            109
+          ],
+          "defect_recall_flag": [
+            36,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            1,
+            23
+          ],
+          "good_flagged": [
+            0,
+            23
+          ],
+          "image_auroc": 0.913841244515357,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 7,
+              "review": 5,
+              "flag": 11
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 17,
+              "review": 5,
+              "flag": 0
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 13,
+              "review": 3,
+              "flag": 5
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 11,
+              "review": 10,
+              "flag": 2
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 0,
+              "review": 2,
+              "flag": 18
+            }
+          },
+          "pixel_ap_all_test_images": 0.4660162986598011,
+          "pixel_ap_defective_only": 0.46856578093582074
+        },
+        "brighter_1_2": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            70,
+            109
+          ],
+          "defect_recall_flag": [
+            44,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            5,
+            23
+          ],
+          "good_flagged": [
+            0,
+            23
+          ],
+          "image_auroc": 0.891503789389709,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 4,
+              "review": 6,
+              "flag": 13
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 16,
+              "review": 4,
+              "flag": 2
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 11,
+              "review": 4,
+              "flag": 6
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 8,
+              "review": 10,
+              "flag": 5
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 0,
+              "review": 2,
+              "flag": 18
+            }
+          },
+          "pixel_ap_all_test_images": 0.4603187871625962,
+          "pixel_ap_defective_only": 0.4639937445016067
+        }
+      }
+    },
+    "ensemble": {
+      "version": "ensemble-59763f82",
+      "frozen_settings": {
+        "method": "ensemble",
+        "category": "capsule",
+        "seed": 42,
+        "preprocess": {
+          "align_to_foreground": true,
+          "crop_width": 960,
+          "crop_height": 440,
+          "output_size": 256,
+          "foreground_dilate_px": 7
+        },
+        "ensemble": {
+          "members": [
+            "template",
+            "patch"
+          ]
+        }
+      },
+      "cutoffs": {
+        "review": 1.0689366239708944,
+        "flag": 1.3474509956958933,
+        "review_percentile": 90,
+        "flag_percentile": 98,
+        "n_validation": 44,
+        "collapsed": false,
+        "note": "Review = 90th percentile, Flag = 98th percentile of 44 good validation scores."
+      },
+      "display_range": [
+        0.0,
+        1.8118458986282349
+      ],
+      "conditions": {
+        "clean": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            50,
+            109
+          ],
+          "defect_recall_flag": [
+            27,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            2,
+            23
+          ],
+          "good_flagged": [
+            0,
+            23
+          ],
+          "image_auroc": 0.7658556043079378,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 12,
+              "review": 5,
+              "flag": 6
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 16,
+              "review": 3,
+              "flag": 3
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 15,
+              "review": 5,
+              "flag": 1
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 15,
+              "review": 6,
+              "flag": 2
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 1,
+              "review": 4,
+              "flag": 15
+            }
+          },
+          "pixel_ap_all_test_images": 0.2980089376130284,
+          "pixel_ap_defective_only": 0.3183835652295084,
+          "timing_ms": {
+            "decode_ms": {
+              "median": 41.223199979867786,
+              "p95": 42.34407996700611
+            },
+            "preprocess_ms": {
+              "median": 33.936149993678555,
+              "p95": 35.66758497618139
+            },
+            "model_ms": {
+              "median": 21.89809997798875,
+              "p95": 23.077749996446073
+            },
+            "total_ms": {
+              "median": 55.78489997424185,
+              "p95": 58.21585999510717
+            }
+          },
+          "examples": {
+            "correct_detection": {
+              "image_id": "test/crack/019",
+              "defect_type": "crack",
+              "score": 1.358263336615197,
+              "recommendation": "Flag",
+              "why_chosen": "median-scoring detected defect",
+              "figure": "outputs/mvtec_ad/examples/ensemble_correct_detection.png"
+            },
+            "false_alarm": {
+              "image_id": "test/good/014",
+              "defect_type": "good",
+              "score": 1.1582371963494118,
+              "recommendation": "Review",
+              "why_chosen": "highest-scoring good image sent to Review/Flag",
+              "figure": "outputs/mvtec_ad/examples/ensemble_false_alarm.png"
+            },
+            "missed_defect": {
+              "image_id": "test/faulty_imprint/004",
+              "defect_type": "faulty_imprint",
+              "score": 0.7898288947888771,
+              "recommendation": "Pass",
+              "why_chosen": "lowest-scoring missed defect",
+              "figure": "outputs/mvtec_ad/examples/ensemble_missed_defect.png"
+            }
+          }
+        },
+        "blur_sigma_2": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            37,
+            109
+          ],
+          "defect_recall_flag": [
+            21,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            0,
+            23
+          ],
+          "good_flagged": [
+            0,
+            23
+          ],
+          "image_auroc": 0.7869964100518548,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 13,
+              "review": 6,
+              "flag": 4
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 19,
+              "review": 2,
+              "flag": 1
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 19,
+              "review": 0,
+              "flag": 2
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 20,
+              "review": 2,
+              "flag": 1
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 1,
+              "review": 6,
+              "flag": 13
+            }
+          },
+          "pixel_ap_all_test_images": 0.2767021371141296,
+          "pixel_ap_defective_only": 0.2953242147070957
+        },
+        "darker_0_8": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            48,
+            109
+          ],
+          "defect_recall_flag": [
+            28,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            5,
+            23
+          ],
+          "good_flagged": [
+            1,
+            23
+          ],
+          "image_auroc": 0.6717191862784204,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 12,
+              "review": 7,
+              "flag": 4
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 15,
+              "review": 4,
+              "flag": 3
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 14,
+              "review": 4,
+              "flag": 3
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 17,
+              "review": 3,
+              "flag": 3
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 3,
+              "review": 2,
+              "flag": 15
+            }
+          },
+          "pixel_ap_all_test_images": 0.2211429567357696,
+          "pixel_ap_defective_only": 0.24099002056822777
+        },
+        "brighter_1_2": {
+          "n_good": 23,
+          "n_defect": 109,
+          "defect_recall_review_or_flag": [
+            94,
+            109
+          ],
+          "defect_recall_flag": [
+            33,
+            109
+          ],
+          "good_sent_to_review_or_flag": [
+            17,
+            23
+          ],
+          "good_flagged": [
+            3,
+            23
+          ],
+          "image_auroc": 0.6848823294774631,
+          "per_defect": {
+            "crack": {
+              "tested": 23,
+              "missed_pass": 4,
+              "review": 12,
+              "flag": 7
+            },
+            "faulty_imprint": {
+              "tested": 22,
+              "missed_pass": 6,
+              "review": 15,
+              "flag": 1
+            },
+            "poke": {
+              "tested": 21,
+              "missed_pass": 2,
+              "review": 15,
+              "flag": 4
+            },
+            "scratch": {
+              "tested": 23,
+              "missed_pass": 3,
+              "review": 17,
+              "flag": 3
+            },
+            "squeeze": {
+              "tested": 20,
+              "missed_pass": 0,
+              "review": 2,
+              "flag": 18
+            }
+          },
+          "pixel_ap_all_test_images": 0.21814469138456907,
+          "pixel_ap_defective_only": 0.23690266056931528
+        }
+      }
+    }
+  },
+  "environment": {
+    "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "torch_threads": 10,
+    "timing_boundaries": "decode_ms = file read + decode; preprocess_ms = foreground mask + crop + resize; model_ms = difference map or CNN features + nearest-neighbour search + image score; total_ms = preprocess_ms + model_ms (detector call). Warm-up images not timed."
+  }
+}

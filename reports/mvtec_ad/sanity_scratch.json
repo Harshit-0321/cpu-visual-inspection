@@ -1,0 +1,31 @@
+{
+  "image_id": "train/good/007",
+  "methods": {
+    "template": {
+      "score_good": 34.12531328320802,
+      "score_scratched": 51.543076441102755,
+      "scored_higher": true,
+      "peak_xy": [
+        693,
+        544
+      ],
+      "peak_within_15px_of_scratch": true,
+      "hottest_1pct_pixels_near_scratch": 0.4114583333333333,
+      "recommendation_good": "Pass",
+      "recommendation_scratched": "Pass"
+    },
+    "patch": {
+      "score_good": 0.6299518687384469,
+      "score_scratched": 0.6867265190396991,
+      "scored_higher": true,
+      "peak_xy": [
+        672,
+        469
+      ],
+      "peak_within_15px_of_scratch": false,
+      "hottest_1pct_pixels_near_scratch": 0.5209467455621302,
+      "recommendation_good": "Pass",
+      "recommendation_scratched": "Review"
+    }
+  }
+}
